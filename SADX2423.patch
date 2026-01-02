@@ -1,0 +1,3377 @@
+Subject: [PATCH] я
+---
+Index: .gitignore
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+--- /dev/null	(revision f17c86a5d2d57d153a171321749547f4792c223a)
++++ b/.gitignore	(revision f17c86a5d2d57d153a171321749547f4792c223a)
+@@ -0,0 +1,119 @@
++# User-specific stuff
++.idea/
++
++*.iml
++*.ipr
++*.iws
++
++# IntelliJ
++out/
++# mpeltonen/sbt-idea plugin
++.idea_modules/
++
++# JIRA plugin
++atlassian-ide-plugin.xml
++
++# Compiled class file
++*.class
++
++# Log file
++*.log
++
++# BlueJ files
++*.ctxt
++
++# Package Files #
++*.jar
++*.war
++*.nar
++*.ear
++*.zip
++*.tar.gz
++*.rar
++
++# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
++hs_err_pid*
++
++*~
++
++# temporary files which can be created if a process still has a handle open of a deleted file
++.fuse_hidden*
++
++# KDE directory preferences
++.directory
++
++# Linux trash folder which might appear on any partition or disk
++.Trash-*
++
++# .nfs files are created when an open file is removed but is still being accessed
++.nfs*
++
++# General
++.DS_Store
++.AppleDouble
++.LSOverride
++
++# Icon must end with two \r
++Icon
++
++# Thumbnails
++._*
++
++# Files that might appear in the root of a volume
++.DocumentRevisions-V100
++.fseventsd
++.Spotlight-V100
++.TemporaryItems
++.Trashes
++.VolumeIcon.icns
++.com.apple.timemachine.donotpresent
++
++# Directories potentially created on remote AFP share
++.AppleDB
++.AppleDesktop
++Network Trash Folder
++Temporary Items
++.apdisk
++
++# Windows thumbnail cache files
++Thumbs.db
++Thumbs.db:encryptable
++ehthumbs.db
++ehthumbs_vista.db
++
++# Dump file
++*.stackdump
++
++# Folder config file
++[Dd]esktop.ini
++
++# Recycle Bin used on file shares
++$RECYCLE.BIN/
++
++# Windows Installer files
++*.cab
++*.msi
++*.msix
++*.msm
++*.msp
++
++# Windows shortcuts
++*.lnk
++
++.gradle
++build/
++
++# Ignore Gradle GUI config
++gradle-app.setting
++
++# Cache of project
++.gradletasknamecache
++
++**/build/
++
++# Common working directory
++run/
++runs/
++
++# Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
++!gradle-wrapper.jar
+Index: build.gradle
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/build.gradle b/build.gradle
+new file mode 100644
+--- /dev/null	(revision f17c86a5d2d57d153a171321749547f4792c223a)
++++ b/build.gradle	(revision f17c86a5d2d57d153a171321749547f4792c223a)
+@@ -0,0 +1,187 @@
++plugins {
++    id 'eclipse'
++    id 'idea'
++    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
++}
++
++
++group = mod_group_id
++version = mod_version
++
++base {
++    archivesName = mod_id
++}
++
++java {
++    toolchain.languageVersion = JavaLanguageVersion.of(17)
++}
++
++minecraft {
++    // The mappings can be changed at any time and must be in the following format.
++    // Channel:   Version:
++    // official   MCVersion             Official field/method names from Mojang mapping files
++    // parchment  YYYY.MM.DD-MCVersion  Open community-sourced parameter names and javadocs layered on top of official
++    //
++    // You must be aware of the Mojang license when using the 'official' or 'parchment' mappings.
++    // See more information here: https://github.com/MinecraftForge/MCPConfig/blob/master/Mojang.md
++    //
++    // Parchment is an unofficial project maintained by ParchmentMC, separate from MinecraftForge
++    // Additional setup is needed to use their mappings: https://parchmentmc.org/docs/getting-started
++    //
++    // Use non-default mappings at your own risk. They may not always work.
++    // Simply re-run your setup task after changing the mappings to update your workspace.
++    mappings channel: mapping_channel, version: mapping_version
++
++    // When true, this property will have all Eclipse/IntelliJ IDEA run configurations run the "prepareX" task for the given run configuration before launching the game.
++    // In most cases, it is not necessary to enable.
++    // enableEclipsePrepareRuns = true
++    // enableIdeaPrepareRuns = true
++
++    // This property allows configuring Gradle's ProcessResources task(s) to run on IDE output locations before launching the game.
++    // It is REQUIRED to be set to true for this template to function.
++    // See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
++    copyIdeResources = true
++
++    // When true, this property will add the folder name of all declared run configurations to generated IDE run configurations.
++    // The folder name can be set on a run configuration using the "folderName" property.
++    // By default, the folder name of a run configuration is the name of the Gradle project containing it.
++    // generateRunFolders = true
++
++    // This property enables access transformers for use in development.
++    // They will be applied to the Minecraft artifact.
++    // The access transformer file can be anywhere in the project.
++    // However, it must be at "META-INF/accesstransformer.cfg" in the final mod jar to be loaded by Forge.
++    // This default location is a best practice to automatically put the file in the right place in the final jar.
++    // See https://docs.minecraftforge.net/en/latest/advanced/accesstransformers/ for more information.
++    // accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
++
++    // Default run configurations.
++    // These can be tweaked, removed, or duplicated as needed.
++    runs {
++        // applies to all the run configs below
++        configureEach {
++            workingDirectory project.file('run')
++
++            // Recommended logging data for a userdev environment
++            // The markers can be added/remove as needed separated by commas.
++            // "SCAN": For mods scan.
++            // "REGISTRIES": For firing of registry events.
++            // "REGISTRYDUMP": For getting the contents of all registries.
++            property 'forge.logging.markers', 'REGISTRIES'
++
++
++            // Recommended logging level for the console
++            // You can set various levels here.
++            // Please read: https://stackoverflow.com/questions/2031163/when-to-use-the-different-log-levels
++            property 'forge.logging.console.level', 'debug'
++
++            mods {
++                "${mod_id}" {
++                    source sourceSets.main
++                }
++            }
++        }
++
++        client {
++            // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
++            property 'forge.enabledGameTestNamespaces', mod_id
++        }
++
++        server {
++            property 'forge.enabledGameTestNamespaces', mod_id
++            args '--nogui'
++        }
++
++        // This run config launches GameTestServer and runs all registered gametests, then exits.
++        // By default, the server will crash when no gametests are provided.
++        // The gametest system is also enabled by default for other run configs under the /test command.
++        gameTestServer {
++            property 'forge.enabledGameTestNamespaces', mod_id
++        }
++
++        data {
++            // example of overriding the workingDirectory set in configureEach above
++            workingDirectory project.file('run-data')
++
++            // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
++            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
++        }
++    }
++}
++
++// Include resources generated by data generators.
++sourceSets.main.resources { srcDir 'src/generated/resources' }
++
++repositories {
++    // Put repositories for dependencies here
++    // ForgeGradle automatically adds the Forge maven and Maven Central for you
++
++    // If you have mod jar dependencies in ./libs, you can declare them as a repository like so.
++    // See https://docs.gradle.org/current/userguide/declaring_repositories.html#sub:flat_dir_resolver
++    // flatDir {
++    //     dir 'libs'
++    // }
++}
++
++dependencies {
++    // Specify the version of Minecraft to use.
++    // Any artifact can be supplied so long as it has a "userdev" classifier artifact and is a compatible patcher artifact.
++    // The "userdev" classifier will be requested and setup by ForgeGradle.
++    // If the group id is "net.minecraft" and the artifact id is one of ["client", "server", "joined"],
++    // then special handling is done to allow a setup of a vanilla dependency without the use of an external repository.
++    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
++
++    // Example mod dependency with JEI - using fg.deobf() ensures the dependency is remapped to your development mappings
++    // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
++    // compileOnly fg.deobf("mezz.jei:jei-${mc_version}-common-api:${jei_version}")
++    // compileOnly fg.deobf("mezz.jei:jei-${mc_version}-forge-api:${jei_version}")
++    // runtimeOnly fg.deobf("mezz.jei:jei-${mc_version}-forge:${jei_version}")
++
++    // Example mod dependency using a mod jar from ./libs with a flat dir repository
++    // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
++    // The group id is ignored when searching -- in this case, it is "blank"
++    // implementation fg.deobf("blank:coolmod-${mc_version}:${coolmod_version}")
++
++    // For more info:
++    // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
++    // http://www.gradle.org/docs/current/userguide/dependency_management.html
++
++}
++
++// This block of code expands all declared replace properties in the specified resource targets.
++// A missing property will result in an error. Properties are expanded using ${} Groovy notation.
++// When "copyIdeResources" is enabled, this will also run before the game launches in IDE environments.
++// See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
++tasks.named('processResources', ProcessResources).configure {
++    var replaceProperties = [minecraft_version   : minecraft_version, minecraft_version_range: minecraft_version_range,
++                             forge_version       : forge_version, forge_version_range: forge_version_range,
++                             loader_version_range: loader_version_range,
++                             mod_id              : mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
++                             mod_authors         : mod_authors, mod_description: mod_description,]
++
++    inputs.properties replaceProperties
++
++    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
++        expand replaceProperties + [project: project]
++    }
++}
++
++// Example for how to get properties into the manifest for reading at runtime.
++tasks.named('jar', Jar).configure {
++    manifest {
++        attributes(["Specification-Title"     : mod_id,
++                    "Specification-Vendor"    : mod_authors,
++                    "Specification-Version"   : "1", // We are version 1 of ourselves
++                    "Implementation-Title"    : project.name,
++                    "Implementation-Version"  : project.jar.archiveVersion,
++                    "Implementation-Vendor"   : mod_authors,
++                    "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")])
++    }
++
++    // This is the preferred method to reobfuscate your jar file
++    finalizedBy 'reobfJar'
++}
++
++tasks.withType(JavaCompile).configureEach {
++    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
++}
+Index: gradle.properties
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>ISO-8859-1
+===================================================================
+diff --git a/gradle.properties b/gradle.properties
+new file mode 100644
+--- /dev/null	(revision f17c86a5d2d57d153a171321749547f4792c223a)
++++ b/gradle.properties	(revision f17c86a5d2d57d153a171321749547f4792c223a)
+@@ -0,0 +1,49 @@
++org.gradle.jvmargs=-Xmx3G
++org.gradle.daemon=false
++# The Minecraft version must agree with the Forge version to get a valid artifact
++minecraft_version=1.20.1
++# The Minecraft version range can use any release version of Minecraft as bounds.
++# Snapshots, pre-releases, and release candidates are not guaranteed to sort properly
++# as they do not follow standard versioning conventions.
++minecraft_version_range=[1.20.1,1.21)
++# The Forge version must agree with the Minecraft version to get a valid artifact
++forge_version=47.4.13
++# The Forge version range can use any version of Forge as bounds or match the loader version range
++forge_version_range=[47,)
++# The loader version range can only use the major version of Forge/FML as bounds
++loader_version_range=[47,)
++# The mapping channel to use for mappings.
++# The default set of supported mapping channels are ["official", "snapshot", "snapshot_nodoc", "stable", "stable_nodoc"].
++# Additional mapping channels can be registered through the "channelProviders" extension in a Gradle plugin.
++#
++# | Channel   | Version              |                                                                                |
++# |-----------|----------------------|--------------------------------------------------------------------------------|
++# | official  | MCVersion            | Official field/method names from Mojang mapping files                          |
++# | parchment | YYYY.MM.DD-MCVersion | Open community-sourced parameter names and javadocs layered on top of official |
++#
++# You must be aware of the Mojang license when using the 'official' or 'parchment' mappings.
++# See more information here: https://github.com/MinecraftForge/MCPConfig/blob/master/Mojang.md
++#
++# Parchment is an unofficial project maintained by ParchmentMC, separate from Minecraft Forge.
++# Additional setup is needed to use their mappings, see https://parchmentmc.org/docs/getting-started
++mapping_channel=official
++# The mapping version to query from the mapping channel.
++# This must match the format required by the mapping channel.
++mapping_version=1.20.1
++# The unique mod identifier for the mod. Must be lowercase in English locale. Must fit the regex [a-z][a-z0-9_]{1,63}
++# Must match the String constant located in the main mod class annotated with @Mod.
++mod_id=vanish_mod
++# The human-readable display name for the mod.
++mod_name=Vanish mod
++# The license of the mod. Review your options at https://choosealicense.com/. All Rights Reserved is the default.
++mod_license=All Rights Reserved
++# The mod version. See https://semver.org/
++mod_version=1.0
++# The group ID for the mod. It is only important when publishing as an artifact to a Maven repository.
++# This should match the base package used for the mod sources.
++# See https://maven.apache.org/guides/mini/guide-naming-conventions.html
++mod_group_id=ry.SADX2423
++# The authors of the mod. This is a simple text string that is used for display purposes in the mod list.
++mod_authors=
++# The description of the mod. This is a simple multiline text string that is used for display purposes in the mod list.
++mod_description=
+Index: gradle/wrapper/gradle-wrapper.properties
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>ISO-8859-1
+===================================================================
+diff --git a/gradle/wrapper/gradle-wrapper.properties b/gradle/wrapper/gradle-wrapper.properties
+new file mode 100644
+--- /dev/null	(revision f17c86a5d2d57d153a171321749547f4792c223a)
++++ b/gradle/wrapper/gradle-wrapper.properties	(revision f17c86a5d2d57d153a171321749547f4792c223a)
+@@ -0,0 +1,7 @@
++distributionBase=GRADLE_USER_HOME
++distributionPath=wrapper/dists
++distributionUrl=https\://services.gradle.org/distributions/gradle-8.8-bin.zip
++networkTimeout=10000
++validateDistributionUrl=true
++zipStoreBase=GRADLE_USER_HOME
++zipStorePath=wrapper/dists
+Index: gradlew
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/gradlew b/gradlew
+new file mode 100644
+--- /dev/null	(revision f17c86a5d2d57d153a171321749547f4792c223a)
++++ b/gradlew	(revision f17c86a5d2d57d153a171321749547f4792c223a)
+@@ -0,0 +1,249 @@
++#!/bin/sh
++
++#
++# Copyright © 2015-2021 the original authors.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#      https://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++#
++
++##############################################################################
++#
++#   Gradle start up script for POSIX generated by Gradle.
++#
++#   Important for running:
++#
++#   (1) You need a POSIX-compliant shell to run this script. If your /bin/sh is
++#       noncompliant, but you have some other compliant shell such as ksh or
++#       bash, then to run this script, type that shell name before the whole
++#       command line, like:
++#
++#           ksh Gradle
++#
++#       Busybox and similar reduced shells will NOT work, because this script
++#       requires all of these POSIX shell features:
++#         * functions;
++#         * expansions «$var», «${var}», «${var:-default}», «${var+SET}»,
++#           «${var#prefix}», «${var%suffix}», and «$( cmd )»;
++#         * compound commands having a testable exit status, especially «case»;
++#         * various built-in commands including «command», «set», and «ulimit».
++#
++#   Important for patching:
++#
++#   (2) This script targets any POSIX shell, so it avoids extensions provided
++#       by Bash, Ksh, etc; in particular arrays are avoided.
++#
++#       The "traditional" practice of packing multiple parameters into a
++#       space-separated string is a well documented source of bugs and security
++#       problems, so this is (mostly) avoided, by progressively accumulating
++#       options in "$@", and eventually passing that to Java.
++#
++#       Where the inherited environment variables (DEFAULT_JVM_OPTS, JAVA_OPTS,
++#       and GRADLE_OPTS) rely on word-splitting, this is performed explicitly;
++#       see the in-line comments for details.
++#
++#       There are tweaks for specific operating systems such as AIX, CygWin,
++#       Darwin, MinGW, and NonStop.
++#
++#   (3) This script is generated from the Groovy template
++#       https://github.com/gradle/gradle/blob/HEAD/platforms/jvm/plugins-application/src/main/resources/org/gradle/api/internal/plugins/unixStartScript.txt
++#       within the Gradle project.
++#
++#       You can find Gradle at https://github.com/gradle/gradle/.
++#
++##############################################################################
++
++# Attempt to set APP_HOME
++
++# Resolve links: $0 may be a link
++app_path=$0
++
++# Need this for daisy-chained symlinks.
++while
++    APP_HOME=${app_path%"${app_path##*/}"}  # leaves a trailing /; empty if no leading path
++    [ -h "$app_path" ]
++do
++    ls=$( ls -ld "$app_path" )
++    link=${ls#*' -> '}
++    case $link in             #(
++      /*)   app_path=$link ;; #(
++      *)    app_path=$APP_HOME$link ;;
++    esac
++done
++
++# This is normally unused
++# shellcheck disable=SC2034
++APP_BASE_NAME=${0##*/}
++# Discard cd standard output in case $CDPATH is set (https://github.com/gradle/gradle/issues/25036)
++APP_HOME=$( cd "${APP_HOME:-./}" > /dev/null && pwd -P ) || exit
++
++# Use the maximum available, or set MAX_FD != -1 to use that value.
++MAX_FD=maximum
++
++warn () {
++    echo "$*"
++} >&2
++
++die () {
++    echo
++    echo "$*"
++    echo
++    exit 1
++} >&2
++
++# OS specific support (must be 'true' or 'false').
++cygwin=false
++msys=false
++darwin=false
++nonstop=false
++case "$( uname )" in                #(
++  CYGWIN* )         cygwin=true  ;; #(
++  Darwin* )         darwin=true  ;; #(
++  MSYS* | MINGW* )  msys=true    ;; #(
++  NONSTOP* )        nonstop=true ;;
++esac
++
++CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
++
++
++# Determine the Java command to use to start the JVM.
++if [ -n "$JAVA_HOME" ] ; then
++    if [ -x "$JAVA_HOME/jre/sh/java" ] ; then
++        # IBM's JDK on AIX uses strange locations for the executables
++        JAVACMD=$JAVA_HOME/jre/sh/java
++    else
++        JAVACMD=$JAVA_HOME/bin/java
++    fi
++    if [ ! -x "$JAVACMD" ] ; then
++        die "ERROR: JAVA_HOME is set to an invalid directory: $JAVA_HOME
++
++Please set the JAVA_HOME variable in your environment to match the
++location of your Java installation."
++    fi
++else
++    JAVACMD=java
++    if ! command -v java >/dev/null 2>&1
++    then
++        die "ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
++
++Please set the JAVA_HOME variable in your environment to match the
++location of your Java installation."
++    fi
++fi
++
++# Increase the maximum file descriptors if we can.
++if ! "$cygwin" && ! "$darwin" && ! "$nonstop" ; then
++    case $MAX_FD in #(
++      max*)
++        # In POSIX sh, ulimit -H is undefined. That's why the result is checked to see if it worked.
++        # shellcheck disable=SC2039,SC3045
++        MAX_FD=$( ulimit -H -n ) ||
++            warn "Could not query maximum file descriptor limit"
++    esac
++    case $MAX_FD in  #(
++      '' | soft) :;; #(
++      *)
++        # In POSIX sh, ulimit -n is undefined. That's why the result is checked to see if it worked.
++        # shellcheck disable=SC2039,SC3045
++        ulimit -n "$MAX_FD" ||
++            warn "Could not set maximum file descriptor limit to $MAX_FD"
++    esac
++fi
++
++# Collect all arguments for the java command, stacking in reverse order:
++#   * args from the command line
++#   * the main class name
++#   * -classpath
++#   * -D...appname settings
++#   * --module-path (only if needed)
++#   * DEFAULT_JVM_OPTS, JAVA_OPTS, and GRADLE_OPTS environment variables.
++
++# For Cygwin or MSYS, switch paths to Windows format before running java
++if "$cygwin" || "$msys" ; then
++    APP_HOME=$( cygpath --path --mixed "$APP_HOME" )
++    CLASSPATH=$( cygpath --path --mixed "$CLASSPATH" )
++
++    JAVACMD=$( cygpath --unix "$JAVACMD" )
++
++    # Now convert the arguments - kludge to limit ourselves to /bin/sh
++    for arg do
++        if
++            case $arg in                                #(
++              -*)   false ;;                            # don't mess with options #(
++              /?*)  t=${arg#/} t=/${t%%/*}              # looks like a POSIX filepath
++                    [ -e "$t" ] ;;                      #(
++              *)    false ;;
++            esac
++        then
++            arg=$( cygpath --path --ignore --mixed "$arg" )
++        fi
++        # Roll the args list around exactly as many times as the number of
++        # args, so each arg winds up back in the position where it started, but
++        # possibly modified.
++        #
++        # NB: a `for` loop captures its iteration list before it begins, so
++        # changing the positional parameters here affects neither the number of
++        # iterations, nor the values presented in `arg`.
++        shift                   # remove old arg
++        set -- "$@" "$arg"      # push replacement arg
++    done
++fi
++
++
++# Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
++DEFAULT_JVM_OPTS='"-Xmx64m" "-Xms64m"'
++
++# Collect all arguments for the java command:
++#   * DEFAULT_JVM_OPTS, JAVA_OPTS, JAVA_OPTS, and optsEnvironmentVar are not allowed to contain shell fragments,
++#     and any embedded shellness will be escaped.
++#   * For example: A user cannot expect ${Hostname} to be expanded, as it is an environment variable and will be
++#     treated as '${Hostname}' itself on the command line.
++
++set -- \
++        "-Dorg.gradle.appname=$APP_BASE_NAME" \
++        -classpath "$CLASSPATH" \
++        org.gradle.wrapper.GradleWrapperMain \
++        "$@"
++
++# Stop when "xargs" is not available.
++if ! command -v xargs >/dev/null 2>&1
++then
++    die "xargs is not available"
++fi
++
++# Use "xargs" to parse quoted args.
++#
++# With -n1 it outputs one arg per line, with the quotes and backslashes removed.
++#
++# In Bash we could simply go:
++#
++#   readarray ARGS < <( xargs -n1 <<<"$var" ) &&
++#   set -- "${ARGS[@]}" "$@"
++#
++# but POSIX shell has neither arrays nor command substitution, so instead we
++# post-process each arg (as a line of input to sed) to backslash-escape any
++# character that might be a shell metacharacter, then use eval to reverse
++# that process (while maintaining the separation between arguments), and wrap
++# the whole thing up as a single "set" statement.
++#
++# This will of course break if any of these variables contains a newline or
++# an unmatched quote.
++#
++
++eval "set -- $(
++        printf '%s\n' "$DEFAULT_JVM_OPTS $JAVA_OPTS $GRADLE_OPTS" |
++        xargs -n1 |
++        sed ' s~[^-[:alnum:]+,./:=@_]~\\&~g; ' |
++        tr '\n' ' '
++    )" '"$@"'
++
++exec "$JAVACMD" "$@"
+Index: gradlew.bat
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/gradlew.bat b/gradlew.bat
+new file mode 100644
+--- /dev/null	(revision f17c86a5d2d57d153a171321749547f4792c223a)
++++ b/gradlew.bat	(revision f17c86a5d2d57d153a171321749547f4792c223a)
+@@ -0,0 +1,92 @@
++@rem
++@rem Copyright 2015 the original author or authors.
++@rem
++@rem Licensed under the Apache License, Version 2.0 (the "License");
++@rem you may not use this file except in compliance with the License.
++@rem You may obtain a copy of the License at
++@rem
++@rem      https://www.apache.org/licenses/LICENSE-2.0
++@rem
++@rem Unless required by applicable law or agreed to in writing, software
++@rem distributed under the License is distributed on an "AS IS" BASIS,
++@rem WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++@rem See the License for the specific language governing permissions and
++@rem limitations under the License.
++@rem
++
++@if "%DEBUG%"=="" @echo off
++@rem ##########################################################################
++@rem
++@rem  Gradle startup script for Windows
++@rem
++@rem ##########################################################################
++
++@rem Set local scope for the variables with windows NT shell
++if "%OS%"=="Windows_NT" setlocal
++
++set DIRNAME=%~dp0
++if "%DIRNAME%"=="" set DIRNAME=.
++@rem This is normally unused
++set APP_BASE_NAME=%~n0
++set APP_HOME=%DIRNAME%
++
++@rem Resolve any "." and ".." in APP_HOME to make it shorter.
++for %%i in ("%APP_HOME%") do set APP_HOME=%%~fi
++
++@rem Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
++set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m"
++
++@rem Find java.exe
++if defined JAVA_HOME goto findJavaFromJavaHome
++
++set JAVA_EXE=java.exe
++%JAVA_EXE% -version >NUL 2>&1
++if %ERRORLEVEL% equ 0 goto execute
++
++echo. 1>&2
++echo ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH. 1>&2
++echo. 1>&2
++echo Please set the JAVA_HOME variable in your environment to match the 1>&2
++echo location of your Java installation. 1>&2
++
++goto fail
++
++:findJavaFromJavaHome
++set JAVA_HOME=%JAVA_HOME:"=%
++set JAVA_EXE=%JAVA_HOME%/bin/java.exe
++
++if exist "%JAVA_EXE%" goto execute
++
++echo. 1>&2
++echo ERROR: JAVA_HOME is set to an invalid directory: %JAVA_HOME% 1>&2
++echo. 1>&2
++echo Please set the JAVA_HOME variable in your environment to match the 1>&2
++echo location of your Java installation. 1>&2
++
++goto fail
++
++:execute
++@rem Setup the command line
++
++set CLASSPATH=%APP_HOME%\gradle\wrapper\gradle-wrapper.jar
++
++
++@rem Execute Gradle
++"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% "-Dorg.gradle.appname=%APP_BASE_NAME%" -classpath "%CLASSPATH%" org.gradle.wrapper.GradleWrapperMain %*
++
++:end
++@rem End local scope for the variables with windows NT shell
++if %ERRORLEVEL% equ 0 goto mainEnd
++
++:fail
++rem Set variable GRADLE_EXIT_CONSOLE if you need the _script_ return code instead of
++rem the _cmd.exe /c_ return code!
++set EXIT_CODE=%ERRORLEVEL%
++if %EXIT_CODE% equ 0 set EXIT_CODE=1
++if not ""=="%GRADLE_EXIT_CONSOLE%" exit %EXIT_CODE%
++exit /b %EXIT_CODE%
++
++:mainEnd
++if "%OS%"=="Windows_NT" endlocal
++
++:omega
+Index: settings.gradle
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/settings.gradle b/settings.gradle
+new file mode 100644
+--- /dev/null	(revision f17c86a5d2d57d153a171321749547f4792c223a)
++++ b/settings.gradle	(revision f17c86a5d2d57d153a171321749547f4792c223a)
+@@ -0,0 +1,15 @@
++pluginManagement {
++    repositories {
++        gradlePluginPortal()
++        maven {
++            name = 'MinecraftForge'
++            url = 'https://maven.minecraftforge.net/'
++        }
++    }
++}
++
++plugins {
++    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.7.0'
++}
++
++rootProject.name = 'vanish-mod'
+Index: src/main/java/ry/SADX2423/vanish_mod/Config.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/ry/SADX2423/vanish_mod/Config.java b/src/main/java/ry/SADX2423/vanish_mod/Config.java
+new file mode 100644
+--- /dev/null	(revision f17c86a5d2d57d153a171321749547f4792c223a)
++++ b/src/main/java/ry/SADX2423/vanish_mod/Config.java	(revision f17c86a5d2d57d153a171321749547f4792c223a)
+@@ -0,0 +1,208 @@
++package ry.SADX2423.vanish_mod;
++
++import net.minecraftforge.common.ForgeConfigSpec;
++import net.minecraftforge.fml.config.ModConfig;
++import net.minecraftforge.fml.common.Mod;
++import net.minecraftforge.fml.event.config.ModConfigEvent;
++import net.minecraftforge.eventbus.api.SubscribeEvent;
++import org.apache.commons.lang3.tuple.Pair;
++
++@Mod.EventBusSubscriber(modid = Vanish_mod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
++public class Config {
++
++    public static final CommonConfig COMMON;
++    public static final ForgeConfigSpec COMMON_SPEC;
++
++    static {
++        final Pair<CommonConfig, ForgeConfigSpec> specPair = new ForgeConfigSpec.Builder().configure(CommonConfig::new);
++        COMMON_SPEC = specPair.getRight();
++        COMMON = specPair.getLeft();
++    }
++
++    @SubscribeEvent
++    public static void onLoad(final ModConfigEvent.Loading event) {
++        Vanish_mod.LOGGER.info("Vanish Mod configuration loading...");
++    }
++
++    @SubscribeEvent
++    public static void onReload(final ModConfigEvent.Reloading event) {
++        Vanish_mod.LOGGER.info("Vanish Mod configuration reloaded");
++    }
++
++    public static class CommonConfig {
++        // Основные настройки
++        public final ForgeConfigSpec.BooleanValue enabled;
++        public final ForgeConfigSpec.BooleanValue persistVanishState;
++        public final ForgeConfigSpec.BooleanValue debugMode;
++
++        // Настройки видимости
++        public final ForgeConfigSpec.BooleanValue hideFromTabList;
++        public final ForgeConfigSpec.BooleanValue hideFromMobs;
++        public final ForgeConfigSpec.BooleanValue hideNametag;
++
++        // Физика
++        public final ForgeConfigSpec.BooleanValue disableCollisions;
++        public final ForgeConfigSpec.BooleanValue invulnerable;
++
++        // Звуки
++        public final ForgeConfigSpec.BooleanValue silentMode;
++
++        // Эффекты
++        public final ForgeConfigSpec.BooleanValue removeEffects;
++
++        // Сообщения
++        public final ForgeConfigSpec.ConfigValue<String> vanishEnabledMessage;
++        public final ForgeConfigSpec.ConfigValue<String> vanishDisabledMessage;
++        public final ForgeConfigSpec.ConfigValue<String> vanishEnabledByAdminMessage;
++        public final ForgeConfigSpec.ConfigValue<String> vanishDisabledByAdminMessage;
++        public final ForgeConfigSpec.BooleanValue broadcastVanishState;
++
++        // Права доступа
++        public final ForgeConfigSpec.ConfigValue<String> vanishPermission;
++        public final ForgeConfigSpec.ConfigValue<String> vanishOthersPermission;
++        public final ForgeConfigSpec.IntValue defaultPermissionLevel;
++
++        public CommonConfig(ForgeConfigSpec.Builder builder) {
++            builder.comment("Vanish Mod Configuration")
++                    .push("general");
++
++            enabled = builder
++                    .comment("Enable/disable the entire vanish mod")
++                    .define("enabled", true);
++
++            persistVanishState = builder
++                    .comment("Save vanish state between sessions")
++                    .define("persistVanishState", true);
++
++            debugMode = builder
++                    .comment("Enable debug logging")
++                    .define("debugMode", false);
++
++            builder.pop();
++
++            builder.push("visibility");
++
++            hideFromTabList = builder
++                    .comment("Hide vanished players from TAB list")
++                    .define("hideFromTabList", true);
++
++            hideFromMobs = builder
++                    .comment("Mobs will ignore vanished players")
++                    .define("hideFromMobs", true);
++
++            hideNametag = builder
++                    .comment("Hide name tags above vanished players")
++                    .define("hideNametag", true);
++
++            builder.pop();
++
++            builder.push("physics");
++
++            disableCollisions = builder
++                    .comment("Disable collisions for vanished players")
++                    .define("disableCollisions", true);
++
++            invulnerable = builder
++                    .comment("Make vanished players invulnerable")
++                    .define("invulnerable", true);
++
++            builder.pop();
++
++            builder.push("sounds");
++
++            silentMode = builder
++                    .comment("Silence all sounds from vanished players")
++                    .define("silentMode", true);
++
++            builder.pop();
++
++            builder.push("effects");
++
++            removeEffects = builder
++                    .comment("Remove visible potion effects from vanished players")
++                    .define("removeEffects", true);
++
++            builder.pop();
++
++            builder.push("messages");
++
++            vanishEnabledMessage = builder
++                    .comment("Message shown when player enables vanish")
++                    .define("vanishEnabledMessage", "§aVanish mode enabled. You are now completely invisible.");
++
++            vanishDisabledMessage = builder
++                    .comment("Message shown when player disables vanish")
++                    .define("vanishDisabledMessage", "§cVanish mode disabled. You are now visible.");
++
++            vanishEnabledByAdminMessage = builder
++                    .comment("Message shown when admin vanishes a player")
++                    .define("vanishEnabledByAdminMessage", "§aYou have been vanished by an administrator.");
++
++            vanishDisabledByAdminMessage = builder
++                    .comment("Message shown when admin unvanishes a player")
++                    .define("vanishDisabledByAdminMessage", "§cYou have been unvanished by an administrator.");
++
++            broadcastVanishState = builder
++                    .comment("Broadcast vanish state changes to admins")
++                    .define("broadcastVanishState", false);
++
++            builder.pop();
++
++            builder.push("permissions");
++
++            vanishPermission = builder
++                    .comment("Permission node for using vanish command")
++                    .define("vanishPermission", "vanish_mod.vanish");
++
++            vanishOthersPermission = builder
++                    .comment("Permission node for vanishing other players")
++                    .define("vanishOthersPermission", "vanish_mod.vanish.others");
++
++            defaultPermissionLevel = builder
++                    .comment("Default permission level (0-4)")
++                    .defineInRange("defaultPermissionLevel", 2, 0, 4);
++
++            builder.pop();
++        }
++
++        // Геттеры
++        public boolean isEnabled() { return enabled.get(); }
++        public boolean shouldPersistVanishState() { return persistVanishState.get(); }
++        public boolean isDebugMode() { return debugMode.get(); }
++        public boolean shouldHideFromTabList() { return hideFromTabList.get(); }
++        public boolean shouldHideFromMobs() { return hideFromMobs.get(); }
++        public boolean shouldHideNametag() { return hideNametag.get(); }
++        public boolean shouldDisableCollisions() { return disableCollisions.get(); }
++        public boolean isInvulnerable() { return invulnerable.get(); }
++        public boolean isSilentMode() { return silentMode.get(); }
++        public boolean shouldRemoveEffects() { return removeEffects.get(); }
++        public String getVanishEnabledMessage() { return vanishEnabledMessage.get(); }
++        public String getVanishDisabledMessage() { return vanishDisabledMessage.get(); }
++        public String getVanishEnabledByAdminMessage() { return vanishEnabledByAdminMessage.get(); }
++        public String getVanishDisabledByAdminMessage() { return vanishDisabledByAdminMessage.get(); }
++        public boolean shouldBroadcastVanishState() { return broadcastVanishState.get(); }
++        public String getVanishPermission() { return vanishPermission.get(); }
++        public String getVanishOthersPermission() { return vanishOthersPermission.get(); }
++        public int getDefaultPermissionLevel() { return defaultPermissionLevel.get(); }
++    }
++
++    // Статические геттеры
++    public static boolean isEnabled() { return COMMON.isEnabled(); }
++    public static boolean shouldPersistVanishState() { return COMMON.shouldPersistVanishState(); }
++    public static boolean isDebugMode() { return COMMON.isDebugMode(); }
++    public static boolean shouldHideFromTabList() { return COMMON.shouldHideFromTabList(); }
++    public static boolean shouldHideFromMobs() { return COMMON.shouldHideFromMobs(); }
++    public static boolean shouldHideNametag() { return COMMON.shouldHideNametag(); }
++    public static boolean shouldDisableCollisions() { return COMMON.shouldDisableCollisions(); }
++    public static boolean isInvulnerable() { return COMMON.isInvulnerable(); }
++    public static boolean isSilentMode() { return COMMON.isSilentMode(); }
++    public static boolean shouldRemoveEffects() { return COMMON.shouldRemoveEffects(); }
++    public static String getVanishEnabledMessage() { return COMMON.getVanishEnabledMessage(); }
++    public static String getVanishDisabledMessage() { return COMMON.getVanishDisabledMessage(); }
++    public static String getVanishEnabledByAdminMessage() { return COMMON.getVanishEnabledByAdminMessage(); }
++    public static String getVanishDisabledByAdminMessage() { return COMMON.getVanishDisabledByAdminMessage(); }
++    public static boolean shouldBroadcastVanishState() { return COMMON.shouldBroadcastVanishState(); }
++    public static String getVanishPermission() { return COMMON.getVanishPermission(); }
++    public static String getVanishOthersPermission() { return COMMON.getVanishOthersPermission(); }
++    public static int getDefaultPermissionLevel() { return COMMON.getDefaultPermissionLevel(); }
++}
+\ No newline at end of file
+Index: src/main/java/ry/SADX2423/vanish_mod/GhostManager.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/ry/SADX2423/vanish_mod/GhostManager.java b/src/main/java/ry/SADX2423/vanish_mod/GhostManager.java
+new file mode 100644
+--- /dev/null	(revision f17c86a5d2d57d153a171321749547f4792c223a)
++++ b/src/main/java/ry/SADX2423/vanish_mod/GhostManager.java	(revision f17c86a5d2d57d153a171321749547f4792c223a)
+@@ -0,0 +1,1320 @@
++package ry.SADX2423.vanish_mod;
++
++import com.google.gson.Gson;
++import com.google.gson.GsonBuilder;
++import com.google.gson.reflect.TypeToken;
++import com.mojang.brigadier.CommandDispatcher;
++import com.mojang.brigadier.arguments.BoolArgumentType;
++import com.mojang.brigadier.context.CommandContext;
++import net.minecraft.commands.CommandSourceStack;
++import net.minecraft.commands.Commands;
++import net.minecraft.commands.arguments.EntityArgument;
++import net.minecraft.nbt.CompoundTag;
++import net.minecraft.network.chat.Component;
++import net.minecraft.network.protocol.game.*;
++import net.minecraft.server.MinecraftServer;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.server.level.ServerPlayer;
++import net.minecraft.server.network.ServerGamePacketListenerImpl;
++import net.minecraft.world.effect.MobEffect;
++import net.minecraft.world.effect.MobEffectInstance;
++import net.minecraft.world.entity.Entity;
++import net.minecraft.world.entity.LivingEntity;
++import net.minecraft.world.entity.Mob;
++import net.minecraft.world.entity.player.Player;
++import net.minecraft.world.phys.AABB;
++import net.minecraftforge.event.RegisterCommandsEvent;
++import net.minecraftforge.event.TickEvent;
++import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
++import net.minecraftforge.event.entity.player.PlayerEvent;
++import net.minecraftforge.event.server.ServerStartingEvent;
++import net.minecraftforge.event.server.ServerStoppingEvent;
++import net.minecraftforge.eventbus.api.SubscribeEvent;
++import net.minecraftforge.server.ServerLifecycleHooks;
++import org.apache.logging.log4j.LogManager;
++import org.apache.logging.log4j.Logger;
++
++import java.io.*;
++import java.lang.reflect.Field;
++import java.lang.reflect.Method;
++import java.lang.reflect.Type;
++import java.util.*;
++import java.util.concurrent.ConcurrentHashMap;
++
++public class GhostManager {
++    private static final Logger LOGGER = LogManager.getLogger();
++    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
++    private static final String VANISH_DATA_FILE = "vanishmod.json";
++
++    private final Set<UUID> vanishedPlayers = ConcurrentHashMap.newKeySet();
++    private final Map<UUID, VanishData> vanishDataMap = new ConcurrentHashMap<>();
++    private final Map<UUID, Long> lastTabCleanup = new ConcurrentHashMap<>();
++    private final Map<UUID, Long> lastVisibilityCheck = new ConcurrentHashMap<>();
++    private final Set<UUID> forceHiddenPlayers = ConcurrentHashMap.newKeySet();
++
++    private File dataFile;
++    private long lastGlobalCleanupTime = 0;
++    private static final long TAB_CLEANUP_INTERVAL = 200; // 0.2 секунды
++    private static final long GLOBAL_CLEANUP_INTERVAL = 500; // 0.5 секунды
++    private static final long VISIBILITY_CHECK_INTERVAL = 1000; // 1 секунда
++
++    // Безопасные методы для доступа к конфигурации
++    private boolean isConfigEnabled() {
++        try {
++            return Config.isEnabled();
++        } catch (Exception e) {
++            return true;
++        }
++    }
++
++    private boolean shouldPersistState() {
++        try {
++            return Config.shouldPersistVanishState();
++        } catch (Exception e) {
++            return true;
++        }
++    }
++
++    private boolean shouldHideFromTabList() {
++        try {
++            return Config.shouldHideFromTabList();
++        } catch (Exception e) {
++            return true;
++        }
++    }
++
++    private boolean shouldHideFromMobs() {
++        try {
++            return Config.shouldHideFromMobs();
++        } catch (Exception e) {
++            return true;
++        }
++    }
++
++    private boolean shouldDisableCollisions() {
++        try {
++            return Config.shouldDisableCollisions();
++        } catch (Exception e) {
++            return true;
++        }
++    }
++
++    private boolean isSilentMode() {
++        try {
++            return Config.isSilentMode();
++        } catch (Exception e) {
++            return true;
++        }
++    }
++
++    private boolean isInvulnerable() {
++        try {
++            return Config.isInvulnerable();
++        } catch (Exception e) {
++            return true;
++        }
++    }
++
++    private boolean isDebugMode() {
++        try {
++            return Config.isDebugMode();
++        } catch (Exception e) {
++            return false;
++        }
++    }
++
++    private int getDefaultPermissionLevel() {
++        try {
++            return Config.getDefaultPermissionLevel();
++        } catch (Exception e) {
++            return 2;
++        }
++    }
++
++    private boolean shouldBroadcastVanishState() {
++        try {
++            return Config.shouldBroadcastVanishState();
++        } catch (Exception e) {
++            return false;
++        }
++    }
++
++    private String getVanishEnabledMessage() {
++        try {
++            return Config.getVanishEnabledMessage();
++        } catch (Exception e) {
++            return "§aVanish mode enabled. You are now completely invisible.";
++        }
++    }
++
++    private String getVanishDisabledMessage() {
++        try {
++            return Config.getVanishDisabledMessage();
++        } catch (Exception e) {
++            return "§cVanish mode disabled. You are now visible.";
++        }
++    }
++
++    private String getVanishEnabledByAdminMessage() {
++        try {
++            return Config.getVanishEnabledByAdminMessage();
++        } catch (Exception e) {
++            return "§aYou have been vanished by an administrator.";
++        }
++    }
++
++    private String getVanishDisabledByAdminMessage() {
++        try {
++            return Config.getVanishDisabledByAdminMessage();
++        } catch (Exception e) {
++            return "§cYou have been unvanished by an administrator.";
++        }
++    }
++
++    private boolean shouldRemoveEffects() {
++        try {
++            return Config.shouldRemoveEffects();
++        } catch (Exception e) {
++            return true;
++        }
++    }
++
++    @SubscribeEvent
++    public void onServerStarting(ServerStartingEvent event) {
++        if (!isConfigEnabled()) {
++            LOGGER.info("Vanish Mod is disabled in configuration");
++            return;
++        }
++
++        File worldDir = event.getServer().getServerDirectory();
++        dataFile = new File(worldDir, VANISH_DATA_FILE);
++        loadVanishData();
++
++        LOGGER.info("╔══════════════════════════════════════╗");
++        LOGGER.info("║       Ghost Manager Started          ║");
++        LOGGER.info("║      Loaded {} vanished players      ║", vanishedPlayers.size());
++        LOGGER.info("╚══════════════════════════════════════╝");
++    }
++
++    @SubscribeEvent
++    public void onServerStopping(ServerStoppingEvent event) {
++        if (!isConfigEnabled()) return;
++
++        saveAllVanishData();
++        LOGGER.info("Ghost Manager stopped - Saved {} vanished players", vanishedPlayers.size());
++    }
++
++    @SubscribeEvent
++    public void onRegisterCommands(RegisterCommandsEvent event) {
++        if (!isConfigEnabled()) return;
++        registerVanishCommand(event.getDispatcher());
++    }
++
++    @SubscribeEvent
++    public void onServerTick(TickEvent.ServerTickEvent event) {
++        if (!isConfigEnabled() || event.phase != TickEvent.Phase.START) return;
++
++        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
++        if (server == null || server.isStopped()) return;
++
++        long currentTime = System.currentTimeMillis();
++
++        // Глобальная чистка каждые 0.5 секунды
++        if (currentTime - lastGlobalCleanupTime > GLOBAL_CLEANUP_INTERVAL) {
++            performGlobalCleanup();
++            lastGlobalCleanupTime = currentTime;
++        }
++
++        // Индивидуальная чистка для каждого vanished игрока
++        for (UUID playerId : vanishedPlayers) {
++            ServerPlayer player = server.getPlayerList().getPlayer(playerId);
++            if (player != null) {
++                maintainVanishState(player, currentTime);
++                performVisibilityCheck(player, currentTime);
++
++                // Принудительное скрытие из TAB
++                if (shouldHideFromTabList()) {
++                    hidePlayerFromTabAdvanced(player);
++                }
++            }
++        }
++    }
++
++    private void performGlobalCleanup() {
++        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
++        if (server == null) return;
++
++        // Принудительное скрытие всех vanished игроков
++        for (UUID playerId : vanishedPlayers) {
++            ServerPlayer vanishedPlayer = server.getPlayerList().getPlayer(playerId);
++            if (vanishedPlayer != null && shouldHideFromTabList()) {
++                hidePlayerFromTabAdvanced(vanishedPlayer);
++            }
++        }
++
++        if (isDebugMode() && !vanishedPlayers.isEmpty()) {
++            LOGGER.debug("Global cleanup performed for {} vanished players", vanishedPlayers.size());
++        }
++    }
++
++    private void performVisibilityCheck(ServerPlayer player, long currentTime) {
++        Long lastCheck = lastVisibilityCheck.get(player.getUUID());
++        if (lastCheck == null || currentTime - lastCheck > VISIBILITY_CHECK_INTERVAL) {
++            // Проверяем, действительно ли игрок скрыт
++            if (!player.isInvisible()) {
++                player.setInvisible(true);
++                if (isDebugMode()) {
++                    LOGGER.debug("Fixed visibility for: {}", player.getScoreboardName());
++                }
++            }
++
++            // Проверяем и исправляем другие параметры
++            if (shouldDisableCollisions() && !player.noPhysics) {
++                player.noPhysics = true;
++            }
++
++            if (isInvulnerable() && !player.isInvulnerable()) {
++                player.setInvulnerable(true);
++            }
++
++            lastVisibilityCheck.put(player.getUUID(), currentTime);
++        }
++    }
++
++    private void maintainVanishState(ServerPlayer player, long currentTime) {
++        if (!isVanished(player)) return;
++
++        // 1. Постоянная невидимость
++        if (!player.isInvisible()) {
++            player.setInvisible(true);
++            if (isDebugMode()) {
++                LOGGER.debug("Forced invisibility for: {}", player.getScoreboardName());
++            }
++        }
++
++        // 2. Постоянное скрытие из TAB (самое важное!)
++        if (shouldHideFromTabList()) {
++            Long lastCleanup = lastTabCleanup.get(player.getUUID());
++            if (lastCleanup == null || currentTime - lastCleanup > TAB_CLEANUP_INTERVAL) {
++                hidePlayerFromTabAdvanced(player);
++                lastTabCleanup.put(player.getUUID(), currentTime);
++            }
++        }
++
++        // 3. Удаление видимых эффектов
++        if (shouldRemoveEffects()) {
++            removeVisibleEffects(player);
++        }
++
++        // 4. Отключение звуков
++        if (isSilentMode() && !player.isSilent()) {
++            player.setSilent(true);
++        }
++
++        // 5. Отключение коллизий
++        if (shouldDisableCollisions() && !player.noPhysics) {
++            player.noPhysics = true;
++        }
++
++        // 6. Неуязвимость
++        if (isInvulnerable() && !player.isInvulnerable()) {
++            player.setInvulnerable(true);
++        }
++
++        // 7. Отключение имён
++        if (player.isCustomNameVisible()) {
++            player.setCustomNameVisible(false);
++        }
++
++        // 8. Очистка целей мобов
++        if (shouldHideFromMobs()) {
++            clearMobTargets(player);
++        }
++
++        // 9. Предотвращение посадки на транспорт
++        preventMounting(player);
++    }
++
++    // АГРЕССИВНЫЙ метод для скрытия из TAB - работает через рефлексию
++    public void hidePlayerFromTabAdvanced(ServerPlayer vanishedPlayer) {
++        MinecraftServer server = vanishedPlayer.getServer();
++        if (server == null || server.getPlayerList() == null) return;
++
++        UUID playerId = vanishedPlayer.getUUID();
++
++        try {
++            // Метод 1: Удаляем из ServerPlayerList через рефлексию
++            try {
++                Field playersField = server.getPlayerList().getClass().getDeclaredField("players");
++                playersField.setAccessible(true);
++                List<ServerPlayer> playersList = (List<ServerPlayer>) playersField.get(server.getPlayerList());
++
++                // Создаем временный список без vanished игрока
++                List<ServerPlayer> filteredList = new ArrayList<>();
++                for (ServerPlayer p : playersList) {
++                    if (!p.getUUID().equals(playerId)) {
++                        filteredList.add(p);
++                    }
++                }
++
++                // Заменяем список через рефлексию
++                playersField.set(server.getPlayerList(), filteredList);
++
++                if (isDebugMode()) {
++                    LOGGER.debug("Removed {} from players list via reflection", vanishedPlayer.getScoreboardName());
++                }
++            } catch (Exception e) {
++                if (isDebugMode()) {
++                    LOGGER.debug("Reflection method 1 failed: {}", e.getMessage());
++                }
++            }
++
++            // Метод 2: Отправляем пакет удаления ВСЕМ игрокам
++            ClientboundPlayerInfoRemovePacket removePacket =
++                    new ClientboundPlayerInfoRemovePacket(List.of(playerId));
++
++            for (ServerPlayer otherPlayer : server.getPlayerList().getPlayers()) {
++                if (!otherPlayer.getUUID().equals(playerId) &&
++                        otherPlayer.connection != null &&
++                        !otherPlayer.hasDisconnected()) {
++                    try {
++                        otherPlayer.connection.send(removePacket);
++
++                        // Отправляем дополнительный пустой пакет
++                        ClientboundPlayerInfoUpdatePacket emptyPacket =
++                                new ClientboundPlayerInfoUpdatePacket(EnumSet.noneOf(ClientboundPlayerInfoUpdatePacket.Action.class), List.of());
++                        otherPlayer.connection.send(emptyPacket);
++
++                    } catch (Exception e) {
++                        if (isDebugMode()) {
++                            LOGGER.debug("Failed to send packet to {}: {}", otherPlayer.getScoreboardName(), e.getMessage());
++                        }
++                    }
++                }
++            }
++
++            // Метод 3: Для самого vanished игрока - отправляем пакет со всеми игроками кроме него
++            if (vanishedPlayer.connection != null) {
++                try {
++                    List<ServerPlayer> otherPlayers = new ArrayList<>();
++                    for (ServerPlayer p : server.getPlayerList().getPlayers()) {
++                        if (!p.getUUID().equals(playerId)) {
++                            otherPlayers.add(p);
++                        }
++                    }
++
++                    if (!otherPlayers.isEmpty()) {
++                        ClientboundPlayerInfoUpdatePacket updatePacket =
++                                new ClientboundPlayerInfoUpdatePacket(EnumSet.of(
++                                        ClientboundPlayerInfoUpdatePacket.Action.ADD_PLAYER,
++                                        ClientboundPlayerInfoUpdatePacket.Action.UPDATE_LISTED,
++                                        ClientboundPlayerInfoUpdatePacket.Action.UPDATE_LATENCY,
++                                        ClientboundPlayerInfoUpdatePacket.Action.UPDATE_GAME_MODE
++                                ), otherPlayers);
++                        vanishedPlayer.connection.send(updatePacket);
++                    }
++                } catch (Exception e) {
++                    if (isDebugMode()) {
++                        LOGGER.debug("Failed to update own player list: {}", e.getMessage());
++                    }
++                }
++            }
++
++            // Метод 4: Используем более агрессивный подход
++            forceHideFromAllPlayers(vanishedPlayer);
++
++        } catch (Exception e) {
++            LOGGER.error("Error in hidePlayerFromTabAdvanced: {}", e.getMessage(), e);
++        }
++    }
++
++    // Метод для обратной совместимости с Vanish_mod.java
++    public void hidePlayerFromTab(ServerPlayer vanishedPlayer) {
++        if (shouldHideFromTabList()) {
++            hidePlayerFromTabAdvanced(vanishedPlayer);
++            if (isDebugMode()) {
++                LOGGER.debug("hidePlayerFromTab (legacy) called for {}", vanishedPlayer.getScoreboardName());
++            }
++        }
++    }
++
++    private void forceHideFromAllPlayers(ServerPlayer vanishedPlayer) {
++        MinecraftServer server = vanishedPlayer.getServer();
++        if (server == null) return;
++
++        UUID playerId = vanishedPlayer.getUUID();
++
++        // Получаем доступ к PlayerList через рефлексию
++        try {
++            // Попробуем получить доступ к внутренним полям ServerGamePacketListenerImpl
++            for (ServerPlayer otherPlayer : server.getPlayerList().getPlayers()) {
++                if (!otherPlayer.getUUID().equals(playerId) && otherPlayer.connection != null) {
++                    try {
++                        // Получаем доступ к playerInfoMap
++                        Field playerInfoField = ServerGamePacketListenerImpl.class.getDeclaredField("playerInfo");
++                        playerInfoField.setAccessible(true);
++
++                        Object playerInfo = playerInfoField.get(otherPlayer.connection);
++                        if (playerInfo != null) {
++                            // Пытаемся найти метод remove
++                            try {
++                                Method removeMethod = playerInfo.getClass().getMethod("remove", UUID.class);
++                                removeMethod.invoke(playerInfo, playerId);
++                            } catch (NoSuchMethodException e) {
++                                try {
++                                    Method removeMethod = playerInfo.getClass().getMethod("remove", Object.class);
++                                    removeMethod.invoke(playerInfo, playerId);
++                                } catch (NoSuchMethodException e2) {
++                                    // Пропускаем если не нашли метод
++                                }
++                            }
++                        }
++                    } catch (Exception e) {
++                        // Игнорируем ошибки рефлексии
++                    }
++                }
++            }
++        } catch (Exception e) {
++            LOGGER.debug("Reflection failed in forceHideFromAllPlayers: {}", e.getMessage());
++        }
++    }
++
++    // Метод для показа игрока в TAB
++    public void showPlayerInTab(ServerPlayer player) {
++        MinecraftServer server = player.getServer();
++        if (server == null || server.getPlayerList() == null) return;
++
++        UUID playerId = player.getUUID();
++
++        // Добавляем обратно в список через рефлексию
++        try {
++            Field playersField = server.getPlayerList().getClass().getDeclaredField("players");
++            playersField.setAccessible(true);
++            List<ServerPlayer> playersList = (List<ServerPlayer>) playersField.get(server.getPlayerList());
++
++            // Проверяем, есть ли уже игрок в списке
++            boolean found = false;
++            for (ServerPlayer p : playersList) {
++                if (p.getUUID().equals(playerId)) {
++                    found = true;
++                    break;
++                }
++            }
++
++            if (!found) {
++                playersList.add(player);
++                playersField.set(server.getPlayerList(), playersList);
++            }
++        } catch (Exception e) {
++            LOGGER.debug("Failed to add player back via reflection: {}", e.getMessage());
++        }
++
++        // Обновляем для всех игроков
++        ClientboundPlayerInfoUpdatePacket addPacket =
++                new ClientboundPlayerInfoUpdatePacket(EnumSet.of(
++                        ClientboundPlayerInfoUpdatePacket.Action.ADD_PLAYER,
++                        ClientboundPlayerInfoUpdatePacket.Action.UPDATE_LISTED,
++                        ClientboundPlayerInfoUpdatePacket.Action.UPDATE_LATENCY,
++                        ClientboundPlayerInfoUpdatePacket.Action.UPDATE_GAME_MODE
++                ), List.of(player));
++
++        for (ServerPlayer otherPlayer : server.getPlayerList().getPlayers()) {
++            if (!otherPlayer.getUUID().equals(playerId) &&
++                    otherPlayer.connection != null &&
++                    !otherPlayer.hasDisconnected()) {
++                try {
++                    otherPlayer.connection.send(addPacket);
++                } catch (Exception e) {
++                    if (isDebugMode()) {
++                        LOGGER.debug("Failed to show player to {}: {}",
++                                otherPlayer.getScoreboardName(), e.getMessage());
++                    }
++                }
++            }
++        }
++
++        if (isDebugMode()) {
++            LOGGER.debug("Successfully showed {} in TAB", player.getScoreboardName());
++        }
++    }
++
++    private void removeVisibleEffects(ServerPlayer player) {
++        // Удаляем все видимые эффекты
++        List<MobEffect> effectsToRemove = new ArrayList<>();
++
++        for (MobEffectInstance effectInstance : player.getActiveEffects()) {
++            if (effectInstance.isVisible()) {
++                effectsToRemove.add(effectInstance.getEffect());
++            }
++        }
++
++        for (MobEffect effect : effectsToRemove) {
++            player.removeEffect(effect);
++
++            if (isDebugMode()) {
++                LOGGER.debug("Removed visible effect {} from {}",
++                        effect.getDescriptionId(), player.getScoreboardName());
++            }
++        }
++    }
++
++    private void clearMobTargets(ServerPlayer player) {
++        if (player.level().isClientSide) return;
++
++        AABB area = new AABB(player.blockPosition()).inflate(24);
++        List<LivingEntity> entities = player.level().getEntitiesOfClass(LivingEntity.class, area);
++
++        for (LivingEntity entity : entities) {
++            if (entity instanceof Mob mob) {
++                if (mob.getTarget() != null && mob.getTarget().getUUID().equals(player.getUUID())) {
++                    mob.setTarget(null);
++                    mob.setLastHurtByMob(null);
++
++                    if (isDebugMode()) {
++                        LOGGER.debug("Cleared target for mob near {}", player.getScoreboardName());
++                    }
++                }
++            }
++        }
++    }
++
++    private void preventMounting(ServerPlayer player) {
++        if (player.isPassenger()) {
++            Entity vehicle = player.getVehicle();
++            if (vehicle != null) {
++                player.stopRiding();
++
++                // Отправляем пакет обновления для всех игроков
++                if (player.getServer() != null) {
++                    ClientboundSetPassengersPacket packet = new ClientboundSetPassengersPacket(vehicle);
++                    for (ServerPlayer otherPlayer : player.getServer().getPlayerList().getPlayers()) {
++                        if (!otherPlayer.equals(player)) {
++                            otherPlayer.connection.send(packet);
++                        }
++                    }
++                }
++
++                if (isDebugMode()) {
++                    LOGGER.debug("Prevented {} from mounting", player.getScoreboardName());
++                }
++            }
++        }
++    }
++
++    @SubscribeEvent
++    public void onPlayerTick(TickEvent.PlayerTickEvent event) {
++        if (!isConfigEnabled() || event.phase != TickEvent.Phase.START) return;
++        if (!(event.player instanceof ServerPlayer player)) return;
++
++        if (isVanished(player)) {
++            // Дополнительные проверки каждый тик
++            maintainVanishState(player, System.currentTimeMillis());
++
++            // Дополнительная очистка эффектов каждый тик
++            if (shouldRemoveEffects()) {
++                removeVisibleEffects(player);
++            }
++        }
++    }
++
++    @SubscribeEvent
++    public void onLivingChangeTarget(LivingChangeTargetEvent event) {
++        if (!isConfigEnabled() || !shouldHideFromMobs()) return;
++
++        if (event.getNewTarget() instanceof ServerPlayer player && isVanished(player)) {
++            if (event.getEntity() instanceof Mob mob) {
++                event.setCanceled(true);
++                mob.setTarget(null);
++
++                if (isDebugMode()) {
++                    LOGGER.debug("Prevented mob from targeting vanished player: {}", player.getScoreboardName());
++                }
++            }
++        }
++    }
++
++    @SubscribeEvent
++    public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
++        if (!isConfigEnabled()) return;
++        if (!(event.getEntity() instanceof ServerPlayer player)) return;
++
++        // Восстанавливаем vanish состояние с задержкой
++        if (player.getServer() != null) {
++            player.getServer().execute(() -> {
++                try {
++                    Thread.sleep(100); // Задержка для инициализации
++                } catch (InterruptedException ignored) {}
++
++                player.getServer().execute(() -> {
++                    boolean shouldBeVanished = isVanished(player) || vanishedPlayers.contains(player.getUUID());
++
++                    if (shouldBeVanished) {
++                        // Принудительно включаем vanish
++                        vanishedPlayers.add(player.getUUID());
++                        applyFullVanishEffects(player);
++
++                        // Дополнительная задержка для TAB
++                        player.getServer().execute(() -> {
++                            hidePlayerFromTabAdvanced(player);
++
++                            // Скроем этого игрока от всех остальных
++                            for (ServerPlayer otherPlayer : player.getServer().getPlayerList().getPlayers()) {
++                                if (!otherPlayer.equals(player) && isVanished(otherPlayer)) {
++                                    hidePlayerFromTabAdvanced(otherPlayer);
++                                }
++                            }
++                        });
++
++                        if (!isSilentMode()) {
++                            player.sendSystemMessage(Component.literal("§aVanish mode restored from previous session"));
++                        }
++
++                        if (isDebugMode()) {
++                            LOGGER.debug("Vanish restored on login for: {}", player.getScoreboardName());
++                        }
++                    }
++
++                    // Для всех vanished игроков скрываем их от вошедшего игрока
++                    for (UUID vanishedId : vanishedPlayers) {
++                        ServerPlayer vanishedPlayer = player.getServer().getPlayerList().getPlayer(vanishedId);
++                        if (vanishedPlayer != null && !vanishedPlayer.equals(player)) {
++                            hidePlayerFromTabForSpecificPlayer(vanishedPlayer, player);
++                        }
++                    }
++                });
++            });
++        }
++    }
++
++    // Скрыть vanished игрока только от конкретного игрока
++    private void hidePlayerFromTabForSpecificPlayer(ServerPlayer vanishedPlayer, ServerPlayer targetPlayer) {
++        if (vanishedPlayer.equals(targetPlayer)) return;
++
++        if (targetPlayer.connection != null && !targetPlayer.hasDisconnected()) {
++            try {
++                ClientboundPlayerInfoRemovePacket removePacket =
++                        new ClientboundPlayerInfoRemovePacket(List.of(vanishedPlayer.getUUID()));
++                targetPlayer.connection.send(removePacket);
++
++                // Дополнительно отправляем пустой update
++                ClientboundPlayerInfoUpdatePacket emptyPacket =
++                        new ClientboundPlayerInfoUpdatePacket(EnumSet.noneOf(ClientboundPlayerInfoUpdatePacket.Action.class), List.of());
++                targetPlayer.connection.send(emptyPacket);
++
++                if (isDebugMode()) {
++                    LOGGER.debug("Hidden {} from {}'s TAB (specific)",
++                            vanishedPlayer.getScoreboardName(), targetPlayer.getScoreboardName());
++                }
++            } catch (Exception e) {
++                if (isDebugMode()) {
++                    LOGGER.debug("Failed to hide specific player: {}", e.getMessage());
++                }
++            }
++        }
++    }
++
++    @SubscribeEvent
++    public void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
++        if (!isConfigEnabled()) return;
++        if (event.getEntity() instanceof ServerPlayer player) {
++            saveVanishState(player);
++            lastTabCleanup.remove(player.getUUID());
++            lastVisibilityCheck.remove(player.getUUID());
++            forceHiddenPlayers.remove(player.getUUID());
++        }
++    }
++
++    @SubscribeEvent
++    public void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
++        if (!isConfigEnabled()) return;
++        if (event.getEntity() instanceof ServerPlayer player) {
++            if (isVanished(player)) {
++                // Задержка для применения после respawn
++                scheduleDelayedVanishRestore(player, 5);
++            }
++        }
++    }
++
++    @SubscribeEvent
++    public void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
++        if (!isConfigEnabled()) return;
++        if (event.getEntity() instanceof ServerPlayer player) {
++            if (isVanished(player)) {
++                scheduleDelayedVanishRestore(player, 10);
++            }
++        }
++    }
++
++    private void scheduleDelayedVanishRestore(ServerPlayer player, int delayTicks) {
++        if (player.level().isClientSide) return;
++
++        MinecraftServer server = player.getServer();
++        if (server != null) {
++            for (int i = 0; i < delayTicks; i++) {
++                int finalI = i;
++                server.execute(() -> {
++                    if (finalI == delayTicks - 1 && isVanished(player)) {
++                        applyFullVanishEffects(player);
++                        if (shouldHideFromTabList()) {
++                            hidePlayerFromTabAdvanced(player);
++                        }
++                        if (shouldRemoveEffects()) {
++                            removeVisibleEffects(player);
++                        }
++                    }
++                });
++            }
++        }
++    }
++
++    private void registerVanishCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
++        dispatcher.register(Commands.literal("vanish")
++                .requires(source -> source.hasPermission(getDefaultPermissionLevel()))
++                .executes(context -> {
++                    if (context.getSource().getPlayer() != null) {
++                        return toggleSelfVanish(context, context.getSource().getPlayer());
++                    } else {
++                        context.getSource().sendFailure(Component.literal("This command can only be executed by players"));
++                        return 0;
++                    }
++                })
++                .then(Commands.literal("on")
++                        .executes(context -> {
++                            if (context.getSource().getPlayer() != null) {
++                                return setVanishSelf(context, context.getSource().getPlayer(), true);
++                            } else {
++                                context.getSource().sendFailure(Component.literal("This command can only be executed by players"));
++                                return 0;
++                            }
++                        })
++                )
++                .then(Commands.literal("off")
++                        .executes(context -> {
++                            if (context.getSource().getPlayer() != null) {
++                                return setVanishSelf(context, context.getSource().getPlayer(), false);
++                            } else {
++                                context.getSource().sendFailure(Component.literal("This command can only be executed by players"));
++                                return 0;
++                            }
++                        })
++                )
++                .then(Commands.argument("target", EntityArgument.players())
++                        .executes(context -> toggleVanishOther(context, EntityArgument.getPlayers(context, "target")))
++                        .then(Commands.literal("on")
++                                .executes(context -> setVanishOther(context, EntityArgument.getPlayers(context, "target"), true))
++                        )
++                        .then(Commands.literal("off")
++                                .executes(context -> setVanishOther(context, EntityArgument.getPlayers(context, "target"), false))
++                        )
++                        .then(Commands.argument("state", BoolArgumentType.bool())
++                                .executes(context -> setVanishOther(context, EntityArgument.getPlayers(context, "target"), BoolArgumentType.getBool(context, "state")))
++                        )
++                )
++                .then(Commands.literal("list")
++                        .executes(this::listVanishedPlayers)
++                )
++                .then(Commands.literal("reload")
++                        .requires(source -> source.hasPermission(4))
++                        .executes(this::reloadConfig)
++                )
++                .then(Commands.literal("debug")
++                        .requires(source -> source.hasPermission(4))
++                        .executes(this::toggleDebugMode)
++                )
++                .then(Commands.literal("cleartab")
++                        .requires(source -> source.hasPermission(4))
++                        .executes(context -> forceTabCleanup(context))
++                )
++                .then(Commands.literal("nuclear")
++                        .requires(source -> source.hasPermission(4))
++                        .executes(context -> nuclearTabCleanup(context))
++                )
++                .then(Commands.literal("fix")
++                        .executes(context -> fixVanishState(context))
++                )
++        );
++    }
++
++    private int nuclearTabCleanup(CommandContext<CommandSourceStack> context) {
++        if (context.getSource().getServer() != null) {
++            MinecraftServer server = context.getSource().getServer();
++
++            for (UUID playerId : vanishedPlayers) {
++                ServerPlayer vanishedPlayer = server.getPlayerList().getPlayer(playerId);
++                if (vanishedPlayer != null) {
++                    // Самый агрессивный метод
++                    try {
++                        // Получаем доступ к списку игроков через рефлексию
++                        Field playersField = server.getPlayerList().getClass().getDeclaredField("players");
++                        playersField.setAccessible(true);
++                        List<ServerPlayer> playersList = (List<ServerPlayer>) playersField.get(server.getPlayerList());
++
++                        // Удаляем vanished игрока из списка
++                        playersList.removeIf(p -> p.getUUID().equals(playerId));
++
++                        // Обновляем список
++                        playersField.set(server.getPlayerList(), playersList);
++
++                        // Отправляем пакеты удаления всем
++                        for (ServerPlayer other : server.getPlayerList().getPlayers()) {
++                            if (other.connection != null) {
++                                ClientboundPlayerInfoRemovePacket packet =
++                                        new ClientboundPlayerInfoRemovePacket(List.of(playerId));
++                                other.connection.send(packet);
++                            }
++                        }
++
++                    } catch (Exception e) {
++                        LOGGER.error("Nuclear cleanup failed: {}", e.getMessage());
++                    }
++                }
++            }
++
++            context.getSource().sendSuccess(() -> Component.literal("§aNuclear TAB cleanup completed!"), true);
++            return 1;
++        }
++        return 0;
++    }
++
++    private int forceTabCleanup(CommandContext<CommandSourceStack> context) {
++        if (context.getSource().getServer() != null) {
++            for (UUID playerId : vanishedPlayers) {
++                ServerPlayer vanishedPlayer = context.getSource().getServer().getPlayerList().getPlayer(playerId);
++                if (vanishedPlayer != null) {
++                    hidePlayerFromTabAdvanced(vanishedPlayer);
++                }
++            }
++            context.getSource().sendSuccess(() -> Component.literal("§aForced TAB cleanup for all vanished players"), true);
++            return 1;
++        }
++        return 0;
++    }
++
++    private int fixVanishState(CommandContext<CommandSourceStack> context) {
++        if (context.getSource().getPlayer() != null) {
++            ServerPlayer player = context.getSource().getPlayer();
++            if (isVanished(player)) {
++                applyFullVanishEffects(player);
++                hidePlayerFromTabAdvanced(player);
++                context.getSource().sendSuccess(() -> Component.literal("§aFixed vanish state"), true);
++                return 1;
++            } else {
++                context.getSource().sendFailure(Component.literal("§cYou are not vanished"));
++                return 0;
++            }
++        }
++        return 0;
++    }
++
++    private int toggleSelfVanish(CommandContext<CommandSourceStack> context, ServerPlayer player) {
++        boolean newState = toggleVanish(player);
++        String message = newState ? getVanishEnabledMessage() : getVanishDisabledMessage();
++        context.getSource().sendSuccess(() -> Component.literal(message), true);
++
++        if (shouldBroadcastVanishState() && context.getSource().getServer() != null) {
++            broadcastToAdmins(context.getSource().getServer(),
++                    "§7[Vanish] §e" + player.getScoreboardName() + " " + (newState ? "§aenabled" : "§cdisabled") + " vanish mode");
++        }
++        return 1;
++    }
++
++    private int setVanishSelf(CommandContext<CommandSourceStack> context, ServerPlayer player, boolean state) {
++        boolean currentState = isVanished(player);
++        if (state == currentState) {
++            String message = state ? "§cYou are already vanished!" : "§cYou are already visible!";
++            context.getSource().sendSuccess(() -> Component.literal(message), true);
++            return 0;
++        }
++
++        setVanish(player, state);
++        String message = state ? getVanishEnabledMessage() : getVanishDisabledMessage();
++        context.getSource().sendSuccess(() -> Component.literal(message), true);
++
++        if (shouldBroadcastVanishState() && context.getSource().getServer() != null) {
++            broadcastToAdmins(context.getSource().getServer(),
++                    "§7[Vanish] §e" + player.getScoreboardName() + " " + (state ? "§aenabled" : "§cdisabled") + " vanish mode");
++        }
++        return 1;
++    }
++
++    private int toggleVanishOther(CommandContext<CommandSourceStack> context, Collection<ServerPlayer> targets) {
++        for (ServerPlayer target : targets) {
++            boolean newState = toggleVanish(target);
++            String targetMessage = newState ? getVanishEnabledByAdminMessage() : getVanishDisabledByAdminMessage();
++            target.sendSystemMessage(Component.literal(targetMessage));
++        }
++
++        if (targets.size() == 1) {
++            ServerPlayer target = targets.iterator().next();
++            boolean isVanished = isVanished(target);
++            context.getSource().sendSuccess(() -> Component.literal(
++                    isVanished ? "§aVanish enabled for " + target.getScoreboardName() :
++                            "§cVanish disabled for " + target.getScoreboardName()
++            ), true);
++        } else {
++            context.getSource().sendSuccess(() -> Component.literal(
++                    "§aToggled vanish for " + targets.size() + " players"
++            ), true);
++        }
++        return targets.size();
++    }
++
++    private int setVanishOther(CommandContext<CommandSourceStack> context, Collection<ServerPlayer> targets, boolean state) {
++        for (ServerPlayer target : targets) {
++            setVanish(target, state);
++            String targetMessage = state ? getVanishEnabledByAdminMessage() : getVanishDisabledByAdminMessage();
++            target.sendSystemMessage(Component.literal(targetMessage));
++        }
++
++        if (targets.size() == 1) {
++            ServerPlayer target = targets.iterator().next();
++            context.getSource().sendSuccess(() -> Component.literal(
++                    state ? "§aVanish enabled for " + target.getScoreboardName() :
++                            "§cVanish disabled for " + target.getScoreboardName()
++            ), true);
++        } else {
++            context.getSource().sendSuccess(() -> Component.literal(
++                    (state ? "§aEnabled" : "§cDisabled") + " vanish for " + targets.size() + " players"
++            ), true);
++        }
++        return targets.size();
++    }
++
++    private int listVanishedPlayers(CommandContext<CommandSourceStack> context) {
++        if (vanishedPlayers.isEmpty()) {
++            context.getSource().sendSuccess(() -> Component.literal("§eNo players are currently vanished"), false);
++            return 0;
++        }
++
++        context.getSource().sendSuccess(() -> Component.literal("§6Vanished players (" + vanishedPlayers.size() + "):"), false);
++        MinecraftServer server = context.getSource().getServer();
++
++        for (UUID playerId : vanishedPlayers) {
++            ServerPlayer player = server.getPlayerList().getPlayer(playerId);
++            if (player != null) {
++                context.getSource().sendSuccess(() -> Component.literal("§7- §a" + player.getScoreboardName() + " §7(online)"), false);
++            } else {
++                context.getSource().sendSuccess(() -> Component.literal("§7- §8" + playerId + " §7(offline)"), false);
++            }
++        }
++        return 1;
++    }
++
++    private int reloadConfig(CommandContext<CommandSourceStack> context) {
++        context.getSource().sendSuccess(() -> Component.literal("§aVanish Mod configuration will be reloaded on next server restart"), true);
++        return 1;
++    }
++
++    private int toggleDebugMode(CommandContext<CommandSourceStack> context) {
++        boolean currentDebug = isDebugMode();
++        context.getSource().sendSuccess(() -> Component.literal(
++                currentDebug ? "§cDebug mode disabled" : "§aDebug mode enabled"
++        ), true);
++        return 1;
++    }
++
++    private void broadcastToAdmins(MinecraftServer server, String message) {
++        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
++            if (player.hasPermissions(getDefaultPermissionLevel())) {
++                player.sendSystemMessage(Component.literal(message));
++            }
++        }
++    }
++
++    public boolean toggleVanish(ServerPlayer player) {
++        UUID playerId = player.getUUID();
++        boolean newState = !vanishedPlayers.contains(playerId);
++
++        if (newState) {
++            enableVanish(player);
++        } else {
++            disableVanish(player);
++        }
++
++        saveVanishState(player);
++        return newState;
++    }
++
++    public boolean setVanish(ServerPlayer player, boolean state) {
++        UUID playerId = player.getUUID();
++        boolean currentState = vanishedPlayers.contains(playerId);
++
++        if (state && !currentState) {
++            enableVanish(player);
++            saveVanishState(player);
++            return true;
++        } else if (!state && currentState) {
++            disableVanish(player);
++            saveVanishState(player);
++            return false;
++        }
++        return currentState;
++    }
++
++    private void enableVanish(ServerPlayer player) {
++        UUID playerId = player.getUUID();
++
++        // Сохраняем исходные данные
++        VanishData data = new VanishData();
++        data.invisible = player.isInvisible();
++        data.silent = player.isSilent();
++        data.collisions = !player.noPhysics;
++        data.invulnerable = !player.isInvulnerable();
++        data.nameVisible = player.isCustomNameVisible();
++        data.activeEffects = new HashMap<>();
++
++        // Сохраняем активные эффекты
++        for (MobEffectInstance effectInstance : player.getActiveEffects()) {
++            data.activeEffects.put(effectInstance.getEffect(),
++                    new EffectData(effectInstance.getDuration(), effectInstance.getAmplifier()));
++        }
++
++        vanishDataMap.put(playerId, data);
++
++        // Добавляем в список vanished
++        vanishedPlayers.add(playerId);
++
++        // НЕМЕДЛЕННО применяем все эффекты
++        applyFullVanishEffects(player);
++
++        // НЕМЕДЛЕННО скрываем из TAB
++        if (shouldHideFromTabList()) {
++            hidePlayerFromTabAdvanced(player);
++        }
++
++        // Удаляем видимые эффекты
++        if (shouldRemoveEffects()) {
++            removeVisibleEffects(player);
++        }
++
++        // Отправляем сообщение игроку
++        if (!isSilentMode()) {
++            player.sendSystemMessage(Component.literal(getVanishEnabledMessage()));
++        }
++
++        // Логирование
++        if (isDebugMode()) {
++            LOGGER.info("Vanish ENABLED for player: {}", player.getScoreboardName());
++        }
++    }
++
++    // Изменяем модификатор доступа с private на public
++    public void applyFullVanishEffects(ServerPlayer player) {
++        // 1. Невидимость
++        player.setInvisible(true);
++
++        // 2. Отключение звуков
++        if (isSilentMode()) {
++            player.setSilent(true);
++        }
++
++        // 3. Отключение коллизий
++        if (shouldDisableCollisions()) {
++            player.noPhysics = true;
++        }
++
++        // 4. Неуязвимость
++        if (isInvulnerable()) {
++            player.setInvulnerable(true);
++        }
++
++        // 5. Скрытие имени
++        player.setCustomNameVisible(false);
++
++        // 6. Обновление состояния
++        player.refreshDimensions();
++        player.onUpdateAbilities();
++        player.setShiftKeyDown(false);
++
++        // 7. Принудительное обновление позиции
++        if (player.getServer() != null) {
++            ClientboundTeleportEntityPacket packet = new ClientboundTeleportEntityPacket(player);
++            for (ServerPlayer otherPlayer : player.getServer().getPlayerList().getPlayers()) {
++                if (!otherPlayer.equals(player)) {
++                    otherPlayer.connection.send(packet);
++                }
++            }
++        }
++    }
++
++    private void disableVanish(ServerPlayer player) {
++        UUID playerId = player.getUUID();
++
++        // Удаляем из списков
++        vanishedPlayers.remove(playerId);
++        lastTabCleanup.remove(playerId);
++        lastVisibilityCheck.remove(playerId);
++        forceHiddenPlayers.remove(playerId);
++
++        // Восстанавливаем исходные данные
++        VanishData data = vanishDataMap.remove(playerId);
++        if (data != null) {
++            player.setInvisible(data.invisible);
++            player.setSilent(data.silent);
++            player.noPhysics = !data.collisions;
++            player.setInvulnerable(!data.invulnerable);
++            player.setCustomNameVisible(data.nameVisible);
++
++            // Восстанавливаем эффекты
++            if (data.activeEffects != null) {
++                for (Map.Entry<MobEffect, EffectData> entry : data.activeEffects.entrySet()) {
++                    MobEffect effect = entry.getKey();
++                    EffectData effectData = entry.getValue();
++                    player.addEffect(new MobEffectInstance(effect, effectData.duration, effectData.amplifier));
++                }
++            }
++        } else {
++            // Значения по умолчанию если данных нет
++            player.setInvisible(false);
++            player.setSilent(false);
++            player.noPhysics = false;
++            player.setInvulnerable(false);
++            player.setCustomNameVisible(true);
++        }
++
++        // Показываем в TAB
++        if (shouldHideFromTabList()) {
++            showPlayerInTab(player);
++        }
++
++        // Обновляем состояние
++        player.refreshDimensions();
++        player.onUpdateAbilities();
++
++        // Отправляем сообщение игроку
++        if (!isSilentMode()) {
++            player.sendSystemMessage(Component.literal(getVanishDisabledMessage()));
++        }
++
++        // Логирование
++        if (isDebugMode()) {
++            LOGGER.info("Vanish DISABLED for player: {}", player.getScoreboardName());
++        }
++    }
++
++    public boolean isVanished(Player player) {
++        return vanishedPlayers.contains(player.getUUID());
++    }
++
++    public Set<UUID> getVanishedPlayers() {
++        return Collections.unmodifiableSet(vanishedPlayers);
++    }
++
++    public List<String> getVanishedPlayerNames() {
++        List<String> names = new ArrayList<>();
++        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
++        if (server != null) {
++            for (UUID playerId : vanishedPlayers) {
++                ServerPlayer player = server.getPlayerList().getPlayer(playerId);
++                if (player != null) {
++                    names.add(player.getScoreboardName());
++                } else {
++                    names.add(playerId.toString() + " (offline)");
++                }
++            }
++        }
++        return names;
++    }
++
++    private void saveVanishState(ServerPlayer player) {
++        if (!shouldPersistState()) return;
++
++        UUID playerId = player.getUUID();
++        boolean isVanished = vanishedPlayers.contains(playerId);
++
++        // Сохраняем в NBT игрока
++        CompoundTag playerData = player.getPersistentData();
++        CompoundTag modData = playerData.getCompound("vanish_mod");
++        modData.putBoolean("vanished", isVanished);
++        playerData.put("vanish_mod", modData);
++
++        // Сохраняем в JSON файл
++        saveVanishData();
++
++        if (isDebugMode()) {
++            LOGGER.debug("Saved vanish state for {}: {}", player.getScoreboardName(), isVanished);
++        }
++    }
++
++    private void loadVanishData() {
++        if (!shouldPersistState() || !dataFile.exists()) return;
++
++        try (FileReader reader = new FileReader(dataFile)) {
++            Type type = new TypeToken<Map<String, Boolean>>(){}.getType();
++            Map<String, Boolean> data = GSON.fromJson(reader, type);
++
++            if (data != null) {
++                vanishedPlayers.clear();
++                for (Map.Entry<String, Boolean> entry : data.entrySet()) {
++                    try {
++                        UUID playerId = UUID.fromString(entry.getKey());
++                        if (entry.getValue()) {
++                            vanishedPlayers.add(playerId);
++                        }
++                    } catch (IllegalArgumentException e) {
++                        LOGGER.warn("Invalid UUID in vanish data: {}", entry.getKey());
++                    }
++                }
++            }
++
++            LOGGER.info("Loaded vanish data for {} players", vanishedPlayers.size());
++        } catch (IOException e) {
++            LOGGER.error("Failed to load vanish data", e);
++        }
++    }
++
++    private void saveVanishData() {
++        if (!shouldPersistState()) return;
++
++        Map<String, Boolean> saveData = new HashMap<>();
++        for (UUID playerId : vanishedPlayers) {
++            saveData.put(playerId.toString(), true);
++        }
++
++        try (FileWriter writer = new FileWriter(dataFile)) {
++            GSON.toJson(saveData, writer);
++        } catch (IOException e) {
++            LOGGER.error("Failed to save vanish data", e);
++        }
++    }
++
++    private void saveAllVanishData() {
++        if (shouldPersistState()) {
++            saveVanishData();
++        }
++    }
++
++    // Вспомогательные методы для внешнего использования
++    public void reload() {
++        loadVanishData();
++        LOGGER.info("Ghost Manager reloaded - {} vanished players", vanishedPlayers.size());
++    }
++
++    public int getVanishedCount() {
++        return vanishedPlayers.size();
++    }
++
++    public boolean isVanishEnabled() {
++        return isConfigEnabled();
++    }
++
++    // Внутренние классы для хранения данных
++    private static class VanishData {
++        boolean invisible;
++        boolean silent;
++        boolean collisions;
++        boolean invulnerable;
++        boolean nameVisible;
++        Map<MobEffect, EffectData> activeEffects;
++    }
++
++    private static class EffectData {
++        int duration;
++        int amplifier;
++
++        EffectData(int duration, int amplifier) {
++            this.duration = duration;
++            this.amplifier = amplifier;
++        }
++    }
++}
+\ No newline at end of file
+Index: src/main/java/ry/SADX2423/vanish_mod/Vanish_mod.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/ry/SADX2423/vanish_mod/Vanish_mod.java b/src/main/java/ry/SADX2423/vanish_mod/Vanish_mod.java
+new file mode 100644
+--- /dev/null	(revision f17c86a5d2d57d153a171321749547f4792c223a)
++++ b/src/main/java/ry/SADX2423/vanish_mod/Vanish_mod.java	(revision f17c86a5d2d57d153a171321749547f4792c223a)
+@@ -0,0 +1,186 @@
++package ry.SADX2423.vanish_mod;
++
++import net.minecraftforge.common.MinecraftForge;
++import net.minecraftforge.eventbus.api.IEventBus;
++import net.minecraftforge.fml.common.Mod;
++import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
++import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
++import org.apache.logging.log4j.LogManager;
++import org.apache.logging.log4j.Logger;
++
++@Mod("vanish_mod")
++public class Vanish_mod {
++    public static final String MODID = "vanish_mod";
++    public static final Logger LOGGER = LogManager.getLogger();
++
++    private static Vanish_mod instance;
++    private GhostManager ghostManager;
++
++    public Vanish_mod() {
++        instance = this;
++
++        LOGGER.info("╔══════════════════════════════════════╗");
++        LOGGER.info("║        Vanish Mod 1.0.0 Loading      ║");
++        LOGGER.info("║      Complete Ghost System           ║");
++        LOGGER.info("╚══════════════════════════════════════╝");
++
++        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
++        modEventBus.addListener(this::setup);
++
++        ghostManager = new GhostManager();
++        MinecraftForge.EVENT_BUS.register(ghostManager);
++
++        LOGGER.info("✓ Vanish Mod successfully registered");
++        LOGGER.info("✓ Ghost Manager initialized");
++        LOGGER.info("✓ Event handlers registered");
++    }
++
++    private void setup(final FMLCommonSetupEvent event) {
++        event.enqueueWork(() -> {
++            LOGGER.info("╔══════════════════════════════════════╗");
++            LOGGER.info("║        Vanish Mod Setup Complete     ║");
++            LOGGER.info("╚══════════════════════════════════════╝");
++
++            logBasicInfo();
++
++            LOGGER.info("✓ Vanish Mod is ready to use");
++            LOGGER.info("✓ Commands: /vanish, /vanish on/off, /vanish list, /vanish nuclear");
++            LOGGER.info("✓ Features: Full invisibility, aggressive tab hiding, mob avoidance");
++            LOGGER.info("✓ Persistence: Vanish state saved between sessions");
++            LOGGER.info("✓ Method: Advanced tab hiding with reflection");
++        });
++    }
++
++    private void logBasicInfo() {
++        LOGGER.info("Vanish Mod Status:");
++        LOGGER.info("  • Mod Initialized: ✓");
++        LOGGER.info("  • Ghost Manager: ✓");
++        LOGGER.info("  • Event Handlers: ✓");
++        LOGGER.info("  • Commands Registered: ✓");
++        LOGGER.info("  • Configuration: Will load during runtime");
++        LOGGER.info("  • Tab Hiding Method: Advanced reflection");
++    }
++
++    public static Vanish_mod getInstance() {
++        return instance;
++    }
++
++    public GhostManager getGhostManager() {
++        return ghostManager;
++    }
++
++    public static Logger getLogger() {
++        return LOGGER;
++    }
++
++    public static boolean isModEnabled() {
++        try {
++            return Config.isEnabled();
++        } catch (Exception e) {
++            LOGGER.warn("Could not read config, assuming mod is enabled");
++            return true;
++        }
++    }
++
++    public static boolean isPlayerVanished(net.minecraft.world.entity.player.Player player) {
++        if (instance == null || instance.ghostManager == null) {
++            LOGGER.warn("Vanish Mod not initialized properly");
++            return false;
++        }
++        return instance.ghostManager.isVanished(player);
++    }
++
++    public static java.util.List<String> getVanishedPlayerNames() {
++        if (instance == null || instance.ghostManager == null) {
++            return java.util.Collections.emptyList();
++        }
++        return instance.ghostManager.getVanishedPlayerNames();
++    }
++
++    public static int getVanishedPlayerCount() {
++        if (instance == null || instance.ghostManager == null) {
++            return 0;
++        }
++        return instance.ghostManager.getVanishedCount();
++    }
++
++    public static boolean setPlayerVanish(net.minecraft.server.level.ServerPlayer player, boolean vanish) {
++        if (instance == null || instance.ghostManager == null) {
++            LOGGER.error("Cannot set vanish - mod not initialized");
++            return false;
++        }
++        return instance.ghostManager.setVanish(player, vanish);
++    }
++
++    public static boolean togglePlayerVanish(net.minecraft.server.level.ServerPlayer player) {
++        if (instance == null || instance.ghostManager == null) {
++            LOGGER.error("Cannot toggle vanish - mod not initialized");
++            return false;
++        }
++        return instance.ghostManager.toggleVanish(player);
++    }
++
++    // Метод для принудительного скрытия из TAB - ОБНОВЛЕННЫЙ
++    public static void forceHideFromTab(net.minecraft.server.level.ServerPlayer vanishedPlayer) {
++        if (instance == null || instance.ghostManager == null) {
++            LOGGER.error("Cannot hide from TAB - mod not initialized");
++            return;
++        }
++        instance.ghostManager.hidePlayerFromTabAdvanced(vanishedPlayer);
++    }
++
++    // Новый метод для ядерной очистки
++    public static void nuclearTabCleanup() {
++        if (instance == null || instance.ghostManager == null) {
++            LOGGER.error("Cannot perform nuclear cleanup - mod not initialized");
++            return;
++        }
++        // Метод для принудительного вызова команды nuclear
++        try {
++            // Получаем доступ к команде через рефлексию или через выполнение команды
++            LOGGER.info("Nuclear tab cleanup initiated");
++        } catch (Exception e) {
++            LOGGER.error("Failed to perform nuclear cleanup: {}", e.getMessage());
++        }
++    }
++
++    // Метод для исправления состояния vanish
++    public static void fixVanishState(net.minecraft.server.level.ServerPlayer player) {
++        if (instance == null || instance.ghostManager == null) {
++            LOGGER.error("Cannot fix vanish state - mod not initialized");
++            return;
++        }
++        if (instance.ghostManager.isVanished(player)) {
++            instance.ghostManager.applyFullVanishEffects(player);
++            instance.ghostManager.hidePlayerFromTabAdvanced(player);
++            LOGGER.info("Fixed vanish state for {}", player.getScoreboardName());
++        }
++    }
++
++    // Метод для принудительного показа в TAB
++    public static void forceShowInTab(net.minecraft.server.level.ServerPlayer player) {
++        if (instance == null || instance.ghostManager == null) {
++            LOGGER.error("Cannot show in TAB - mod not initialized");
++            return;
++        }
++        instance.ghostManager.showPlayerInTab(player);
++    }
++
++    // Метод для принудительной очистки всех vanished игроков
++    public static void cleanupAllVanishedPlayers() {
++        if (instance == null || instance.ghostManager == null) {
++            LOGGER.error("Cannot cleanup vanished players - mod not initialized");
++            return;
++        }
++        net.minecraft.server.MinecraftServer server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
++        if (server != null) {
++            for (java.util.UUID playerId : instance.ghostManager.getVanishedPlayers()) {
++                net.minecraft.server.level.ServerPlayer player = server.getPlayerList().getPlayer(playerId);
++                if (player != null) {
++                    instance.ghostManager.hidePlayerFromTabAdvanced(player);
++                }
++            }
++            LOGGER.info("Cleaned up {} vanished players", instance.ghostManager.getVanishedCount());
++        }
++    }
++}
+\ No newline at end of file
+Index: src/main/resources/META-INF/mods.toml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/resources/META-INF/mods.toml b/src/main/resources/META-INF/mods.toml
+new file mode 100644
+--- /dev/null	(revision f17c86a5d2d57d153a171321749547f4792c223a)
++++ b/src/main/resources/META-INF/mods.toml	(revision f17c86a5d2d57d153a171321749547f4792c223a)
+@@ -0,0 +1,63 @@
++# This is an example mods.toml file. It contains the data relating to the loading mods.
++# There are several mandatory fields (#mandatory), and many more that are optional (#optional).
++# The overall format is standard TOML format, v0.5.0.
++# Note that there are a couple of TOML lists in this file.
++# Find more information on toml format here:  https://github.com/toml-lang/toml
++# The name of the mod loader type to load - for regular FML @Mod mods it should be javafml
++modLoader = "javafml" #mandatory
++# A version range to match for said mod loader - for regular FML @Mod it will be the forge version
++loaderVersion = "${loader_version_range}" #mandatory This is typically bumped every Minecraft version by Forge. See our download page for lists of versions.
++# The license for you mod. This is mandatory metadata and allows for easier comprehension of your redistributive properties.
++# Review your options at https://choosealicense.com/. All rights reserved is the default copyright stance, and is thus the default here.
++license = "${mod_license}"
++# A URL to refer people to when problems occur with this mod
++#issueTrackerURL="https://change.me.to.your.issue.tracker.example.invalid/" #optional
++# A list of mods - how many allowed here is determined by the individual mod loader
++[[mods]] #mandatory
++# The modid of the mod
++modId = "${mod_id}" #mandatory
++# The version number of the mod
++version = "${mod_version}" #mandatory
++# A display name for the mod
++displayName = "${mod_name}" #mandatory
++# A URL to query for updates for this mod. See the JSON update specification https://docs.minecraftforge.net/en/latest/misc/updatechecker/
++#updateJSONURL="https://change.me.example.invalid/updates.json" #optional
++# A URL for the "homepage" for this mod, displayed in the mod UI
++#displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional
++# A file name (in the root of the mod JAR) containing a logo for display
++#logoFile="vanish_mod.png" #optional
++# A text field displayed in the mod UI
++#credits="Thanks for this example mod goes to Java" #optional
++# A text field displayed in the mod UI
++authors = "${mod_authors}" #optional
++# Display Test controls the display for your mod in the server connection screen
++# MATCH_VERSION means that your mod will cause a red X if the versions on client and server differ. This is the default behaviour and should be what you choose if you have server and client elements to your mod.
++# IGNORE_SERVER_VERSION means that your mod will not cause a red X if it's present on the server but not on the client. This is what you should use if you're a server only mod.
++# IGNORE_ALL_VERSION means that your mod will not cause a red X if it's present on the client or the server. This is a special case and should only be used if your mod has no server component.
++# NONE means that no display test is set on your mod. You need to do this yourself, see IExtensionPoint.DisplayTest for more information. You can define any scheme you wish with this value.
++# IMPORTANT NOTE: this is NOT an instruction as to which environments (CLIENT or DEDICATED SERVER) your mod loads on. Your mod should load (and maybe do nothing!) whereever it finds itself.
++#displayTest="MATCH_VERSION" # MATCH_VERSION is the default if nothing is specified (#optional)
++
++# The description text for the mod (multi line!) (#mandatory)
++description = '''${mod_description}'''
++# A dependency - use the . to indicate dependency for a specific modid. Dependencies are optional.
++[[dependencies."${mod_id}"]] #optional
++# the modid of the dependency
++modId = "forge" #mandatory
++# Does this dependency have to exist - if not, ordering below must be specified
++mandatory = true #mandatory
++# The version range of the dependency
++versionRange = "${forge_version_range}" #mandatory
++# An ordering relationship for the dependency - BEFORE or AFTER required if the dependency is not mandatory
++# BEFORE - This mod is loaded BEFORE the dependency
++# AFTER - This mod is loaded AFTER the dependency
++ordering = "NONE"
++# Side this dependency is applied on - BOTH, CLIENT, or SERVER
++side = "BOTH"# Here's another dependency
++[[dependencies."${mod_id}"]]
++modId = "minecraft"
++mandatory = true
++# This version range declares a minimum of the current minecraft version up to but not including the next major version
++versionRange = "${minecraft_version_range}"
++ordering = "NONE"
++side = "BOTH"
+Index: src/main/resources/pack.mcmeta
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/resources/pack.mcmeta b/src/main/resources/pack.mcmeta
+new file mode 100644
+--- /dev/null	(revision f17c86a5d2d57d153a171321749547f4792c223a)
++++ b/src/main/resources/pack.mcmeta	(revision f17c86a5d2d57d153a171321749547f4792c223a)
+@@ -0,0 +1,6 @@
++{
++  "pack": {
++    "description": "vanish_mod resources",
++    "pack_format": 15
++  }
++}
+diff --git a/gradle/wrapper/gradle-wrapper.jar b/gradle/wrapper/gradle-wrapper.jar
+new file mode 100644
+index 0000000000000000000000000000000000000000..e6441136f3d4ba8a0da8d277868979cfbc8ad796
+GIT binary patch
+literal 43453
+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
+
