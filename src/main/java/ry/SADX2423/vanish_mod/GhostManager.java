@@ -470,7 +470,7 @@ public class GhostManager {
                             }
                         }
                     } catch (Exception e) {
-                        // Игнорируем ошибки рефлексии
+
                     }
                 }
             }
